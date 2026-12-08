@@ -78,7 +78,7 @@ No real payment processing is currently active.
 
 The application uses a relational MySQL/MariaDB database to manage information relating to users, products, shopping carts, transactions, complaints and password recovery.
 
-The database supports the relationships between buyers, sellers, products and orders.
+The database supports the relationships between buyers, sellers, products and orders. The currently committed SQL dump still needs to be sanitised before it can be recommended for reuse: it contains inserted records and hosting-specific metadata. Use a clean schema-only export for local setup.
 
 ## Running the Project Locally
 
@@ -94,7 +94,7 @@ The database supports the relationships between buyers, sellers, products and or
 2. Place the project folder inside the XAMPP `htdocs` directory.
 3. Start Apache and MySQL through the XAMPP Control Panel.
 4. Create a local MySQL database using phpMyAdmin.
-5. Import the schema-only SQL file from `database/database_schema.sql`.
+5. Import a sanitised, schema-only SQL export into your local database. **Do not import the currently committed `database/database_schema.sql` until it has been replaced with a schema-only export**, because the existing file contains sample records and hosting-specific database metadata.
 6. Configure the local database connection using the supplied example configuration.
 7. Configure PayFast Sandbox credentials if you want to test the online payment functionality.
 8. Open the application in your browser:
