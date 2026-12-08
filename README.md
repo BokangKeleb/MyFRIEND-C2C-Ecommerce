@@ -1,299 +1,135 @@
-# MyFRIEND C2C E-Commerce Platform
+# MyFRIEND – C2C E-Commerce Platform
 
-MyFRIEND is a PHP and MySQL customer-to-customer e-commerce platform designed for South African informal traders and buyers. The system allows sellers to create shops, upload products, manage orders, and offer delivery or collection options. Buyers can browse products, add items to cart, pay online through PayFast Sandbox, or choose cash on delivery/collection where available.
+**An independently developed customer-to-customer e-commerce platform built to support South African informal traders and buyers.**
 
 ## Project Overview
 
-MyFRIEND was developed as a web-based marketplace to support informal traders by giving them a simple online platform to sell products. The system includes buyer, seller, and administrator functionality.
+MyFRIEND is a web-based customer-to-customer (C2C) e-commerce platform developed to provide informal traders with an opportunity to sell their products online.
 
-The platform focuses on:
+The platform allows sellers to create their own shops, upload products and manage customer orders, while buyers can browse available products, make purchases and choose between delivery and collection options.
 
-* Simple product browsing
-* Seller shop creation
-* Secure user login
-* Cart and checkout functionality
-* PayFast Sandbox online payments
-* Cash on delivery and cash on collection
-* Seller-managed delivery and collection
-* Buyer order tracking
-* Seller order management
-* Administrator management tools
-* Complaint submission and complaint management
+The project was independently developed as part of my Computer Science studies, providing practical experience in full-stack web development, database management, payment integration and application security.
 
-## Main Features
+**Project status:** Completed – runs locally using XAMPP.
 
-### Buyer Features
+## Features
 
-* Register and log in
-* Browse marketplace products
-* Search for products
-* Filter products by category and province
-* View product details
-* View seller contact details and seller location
-* Add products to cart
-* Choose delivery or collection where available
-* Pay online using PayFast Sandbox
-* Choose cash on delivery or cash on collection
-* View order history and payment status
-* Submit complaints to the administrator
+### Buyer functionality
+- User registration and login.
+- Browse available products.
+- Search and filter products by category and province.
+- View product and seller information.
+- Add products to a shopping cart.
+- Complete checkout.
+- Choose between available delivery and collection options.
+- Pay online using PayFast Sandbox.
+- Select cash on delivery or cash on collection where available.
+- View order history and payment status.
+- Submit complaints to the administrator.
 
-### Seller Features
+### Seller functionality
+- Create and manage a seller shop.
+- Add shop contact information and location.
+- Configure collection availability.
+- Upload and manage products.
+- Manage product listings.
+- View incoming customer orders.
+- Monitor payment statuses.
+- Update orders as delivered or collected.
 
-* Create a seller shop
-* Add shop contact details
-* Add seller location
-* Choose whether collection is available
-* Provide a full collection address when collection is offered
-* Upload products
-* Manage listed products
-* View buyer orders
-* See payment status for each order
-* Mark orders as delivered or collected
-
-### Administrator Features
-
-* View admin dashboard
-* Manage users
-* Manage products
-* View transactions
-* View and manage complaints
-* Delete users or products where necessary
-
-## Payment System
-
-The project uses PayFast Sandbox for online payment testing.
-
-The payment flow works as follows:
-
-1. Buyer checks out with online payment.
-2. The website redirects the buyer to PayFast Sandbox.
-3. The buyer completes the sandbox payment.
-4. PayFast returns the buyer to MyFRIEND.
-5. The system updates the order as paid.
-6. Buyer and seller pages show the updated payment status.
-
-The project also supports:
-
-* Cash on delivery
-* Cash on collection
-
-No real card details are collected by MyFRIEND. Online payment details are handled by PayFast.
-
-## Delivery and Collection
-
-Sellers are responsible for arranging delivery or collection with buyers.
-
-If a seller offers collection, they must provide a full collection address. This address is shown to buyers when collection is available.
-
-If a seller does not offer collection, the checkout page disables the collection option and shows that collection is unavailable.
+### Administrator functionality
+- Access an administration dashboard.
+- Manage registered users.
+- Manage product listings.
+- View transactions.
+- Review and manage customer complaints.
+- Remove users or products where necessary.
 
 ## Technologies Used
 
-* HTML5
-* CSS3
-* Bootstrap 5
-* JavaScript
-* PHP
-* MySQL / MariaDB
-* phpMyAdmin
-* XAMPP
-* InfinityFree
-* PayFast Sandbox
+| Technology | Purpose |
+|---|---|
+| PHP | Server-side application logic |
+| MySQL / MariaDB | Database management |
+| HTML5 | Page structure |
+| CSS3 | Styling and layouts |
+| Bootstrap 5 | Responsive interface |
+| JavaScript | Client-side functionality |
+| PayFast Sandbox | Online payment testing |
+| XAMPP | Local development environment |
+| phpMyAdmin | Database administration |
 
-## Project Structure
+## Payment Integration
 
-```text
-MyFRIEND-C2C-Ecommerce/
-│
-├── admin/
-│   ├── index.php
-│   ├── users.php
-│   ├── products.php
-│   ├── transactions.php
-│   ├── complaints.php
-│   ├── delete-user.php
-│   └── delete-product.php
-│
-├── assets/
-│   ├── images/
-│   └── style.css
-│
-├── config/
-│   ├── app.php
-│   ├── database.example.php
-│   ├── mail.example.php
-│   └── payment.example.php
-│
-├── database/
-│   └── database_schema.sql
-│
-├── includes/
-│   └── navbar.php
-│
-├── index.php
-├── login.php
-├── register.php
-├── products.php
-├── buy-product.php
-├── cart.php
-├── cart-checkout.php
-├── payment.php
-├── payment-return.php
-├── payment-success.php
-├── payment-cancel.php
-├── payment-itn.php
-├── orders.php
-├── seller-orders.php
-├── create-shop.php
-├── upload-product.php
-├── contact-admin.php
-├── README.md
-└── .gitignore
-```
+MyFRIEND integrates PayFast Sandbox to simulate online payments during testing.
 
-## Local Setup Instructions
+The payment process involves:
+1. A buyer selects online payment during checkout.
+2. The application redirects the buyer to PayFast Sandbox.
+3. The buyer completes the simulated payment.
+4. PayFast returns the payment response to the application.
+5. The application processes the payment notification and updates the order status.
 
-1. Install XAMPP.
-2. Copy the project folder into:
+The platform also accommodates cash on delivery and cash on collection where available.
 
-```text
-C:\xampp\htdocs
-```
-
-3. Start Apache and MySQL from the XAMPP Control Panel.
-4. Open phpMyAdmin.
-5. Create a new database.
-6. Import:
-
-```text
-database/database_schema.sql
-```
-
-7. Copy:
-
-```text
-config/database.example.php
-```
-
-and rename it to:
-
-```text
-config/database.php
-```
-
-8. Add your local database credentials:
-
-```php
-$servername = "localhost";
-$username = "root";
-$password = "";
-$database = "your_database_name";
-```
-
-9. Copy:
-
-```text
-config/payment.example.php
-```
-
-and rename it to:
-
-```text
-config/payment.php
-```
-
-10. Add your PayFast Sandbox merchant details.
-11. Open the project in your browser:
-
-```text
-http://localhost/
-```
-
-## Live Hosting Setup
-
-The live project can be hosted on InfinityFree or another PHP/MySQL hosting provider.
-
-For live hosting:
-
-1. Upload the project files to the `htdocs` folder.
-2. Import `database/database_schema.sql` into the hosting database.
-3. Create a private `config/database.php` file with the hosting database credentials.
-4. Create a private `config/payment.php` file with PayFast Sandbox credentials.
-5. Make sure `SITE_URL` in `config/payment.php` matches the public website URL.
-
-Example:
-
-```php
-define('SITE_URL', 'https://yourdomain.com');
-```
-
-## Important Security Notes
-
-The following files should not be uploaded publicly with real credentials:
-
-```text
-config/database.php
-config/payment.php
-config/mail.php
-.vscode/
-uploads/
-```
-
-The repository includes example files instead:
-
-```text
-config/database.example.php
-config/payment.example.php
-config/mail.example.php
-```
-
-These example files show the required structure without exposing private passwords or keys.
+No real payment processing is currently active.
 
 ## Database
 
-The database structure is stored in:
+The application uses a relational MySQL/MariaDB database to manage information relating to users, products, shopping carts, transactions, complaints and password recovery.
 
-```text
-database/database_schema.sql
-```
+The database supports the relationships between buyers, sellers, products and orders.
 
-This file contains the table structure required to run the project.
+## Running the Project Locally
 
-Main database tables include:
+### Requirements
+- XAMPP
+- PHP
+- MySQL or MariaDB
+- A web browser
 
-* users
-* products
-* cart
-* transactions
-* complaints
-* password_resets
+### Installation
 
-## Testing Checklist
+1. Clone or download this repository.
+2. Place the project folder inside the XAMPP `htdocs` directory.
+3. Start Apache and MySQL through the XAMPP Control Panel.
+4. Create a local MySQL database using phpMyAdmin.
+5. Import the schema-only SQL file from `database/database_schema.sql`.
+6. Configure the local database connection using the supplied example configuration.
+7. Configure PayFast Sandbox credentials if you want to test the online payment functionality.
+8. Open the application in your browser:
 
-The system was tested for the following:
+`http://localhost/MyFRIEND-C2C-Ecommerce/`
 
-* User registration
-* User login
-* Seller shop creation
-* Product upload
-* Product browsing
-* Category filtering
-* Province filtering
-* Cart functionality
-* Checkout functionality
-* PayFast Sandbox payment flow
-* Cash on delivery
-* Cash on collection
-* Buyer order display
-* Seller order display
-* Admin user management
-* Admin product management
-* Admin complaint management
-* Responsive layout
+**Note:** Private credentials and database records should never be committed to the public repository.
+
+## What I Learned
+
+Developing MyFRIEND allowed me to gain practical experience in:
+
+- Building a full-stack web application independently.
+- Designing and working with relational databases.
+- Implementing user authentication and session management.
+- Developing buyer, seller and administrator functionality.
+- Integrating a third-party payment gateway.
+- Implementing shopping cart and checkout processes.
+- Handling application data between the frontend and backend.
+- Testing and troubleshooting application functionality.
+- Understanding the importance of security in web applications.
+
+## Future Improvements
+
+Potential improvements include:
+- Integrating a live payment gateway.
+- Implementing automated delivery integrations.
+- Improving the user interface and overall user experience.
+- Expanding reporting and analytics functionality.
+- Adding further security and performance improvements.
 
 ## Author
 
-Bokang Tlhalefo Kelebonye
-Student Number: EDUV4964814
-Project: MyFRIEND C2C E-Commerce Platform
+**Bokang Kelebonye**
 
+BSc Computer Science
+
+GitHub: [BokangKeleb](https://github.com/BokangKeleb)
